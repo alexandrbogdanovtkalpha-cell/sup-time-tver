@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сап Тайм Тверь | SUP-туры и прокат</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #fff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        :root { --primary: #009688; --primary-dark: #00796b; --accent: #ff6b6b; --light-bg: #e0f2f1; --text-dark: #004d40; --vk: #0077FF; }
+
+        header { background: var(--primary); color: white; padding: 0.8rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 15px rgba(0, 150, 136, 0.2); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img-placeholder { width: 45px; height: 45px; background: white; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.1rem; border: 2px solid white; }
+        .site-name { font-size: 1.3rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: white; line-height: 1.1; }
+        .site-name span { display: block; font-size: 0.75rem; font-weight: normal; opacity: 0.9; letter-spacing: 2px; }
+        .header-phone { color: white; text-decoration: none; font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.15); padding: 6px 15px; border-radius: 20px; }
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+        .burger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+
+        .hero { background: linear-gradient(rgba(0, 77, 64, 0.4), rgba(0, 77, 64, 0.6)), url('header-bg.jpg'); background-size: cover; background-position: center; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding-top: 60px; }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 15px rgba(0,0,0,0.5); line-height: 1.2; }
+        .hero-content p { font-size: 1.4rem; margin-bottom: 2.5rem; text-shadow: 1px 1px 8px rgba(0,0,0,0.5); max-width: 800px; margin: 0 auto 2.5rem; }
+        .btn { display: inline-block; padding: 1rem 2.5rem; background: var(--accent); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; border: none; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,107,107,0.4); }
+        .btn-vk { background: #0077FF; }
+        .btn-vk:hover { background: #005cc4; box-shadow: 0 10px 20px rgba(0,119,255,0.4); }
+
+        section { padding: 6rem 0; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--text-dark); position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--primary); margin: 15px auto 0; border-radius: 2px; }
+
+        .about { background: var(--light-bg); }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-text p { margin-bottom: 1.2rem; font-size: 1.1rem; color: #444; }
+        .about-image { background: #ccc; height: 450px; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0, 150, 136, 0.2); transform: rotate(2deg); }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .tours-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .tour-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #eee; display: flex; flex-direction: column; }
+        .tour-image { height: 220px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem; position: relative; overflow: hidden; }
+        .tour-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .tour-image .tour-emoji { font-size: 5rem; z-index: 1; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+        .tour-content { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .tour-content h3 { color: var(--text-dark); margin-bottom: 1rem; font-size: 1.4rem; }
+        .tour-content p { color: #666; margin-bottom: 1.5rem; flex-grow: 1; }
+        .tour-btn { display: block; text-align: center; padding: 0.9rem; background: #0077FF; color: white; text-decoration: none; border-radius: 8px; font-weight: 500; transition: background 0.3s, transform 0.3s; }
+        .tour-btn:hover { background: #005cc4; transform: translateY(-2px); }
+
+        .instructors { background: var(--light-bg); }
+        .instructors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; max-width: 1200px; margin: 0 auto; }
+        .instructor-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .instructor-photo { height: 350px; display: flex; align-items: center; justify-content: center; color: white; position: relative; overflow: hidden; }
+        .instructor-initial { font-size: 10rem; font-weight: 900; color: white; text-shadow: 4px 4px 20px rgba(0,0,0,0.4); font-family: 'Georgia', serif; }
+        .instructor-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .instructor-badge { position: absolute; bottom: 20px; left: 20px; background: rgba(0,0,0,0.45); padding: 8px 20px; border-radius: 25px; color: white; font-weight: bold; backdrop-filter: blur(5px); font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.3); z-index: 2; }
+        .instructor-info { padding: 2rem; text-align: center; }
+        .instructor-info h3 { color: var(--text-dark); font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .instructor-role { color: var(--primary); font-weight: bold; margin-bottom: 1rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; }
+        .instructor-info p { color: #555; line-height: 1.7; }
+
+        .gallery { background: #fff; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .gallery-item { height: 300px; background: #eee; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; cursor: pointer; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .videos { background: var(--light-bg); }
+        .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; }
+        .video-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .video-info { padding: 1.5rem; }
+        .video-info h3 { color: var(--text-dark); font-size: 1.2rem; }
+
+        .reviews { background: #fff; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .review-card { background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .review-stars { color: #ffc107; margin-bottom: 1rem; font-size: 1.2rem; }
+        .review-text { font-style: italic; color: #555; margin-bottom: 1.5rem; line-height: 1.7; }
+        .review-author { font-weight: bold; color: var(--text-dark); }
+
+        .contacts { background: var(--light-bg); }
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+        .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1.5rem; }
+        .contact-icon { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; flex-shrink: 0; }
+        .contact-item strong { display: block; margin-bottom: 0.3rem; color: var(--text-dark); font-size: 1.1rem; }
+        .contact-item a, .contact-item p { color: #555; text-decoration: none; font-size: 1.1rem; }
+        .social-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; background: #0077FF; color: white; text-decoration: none; border-radius: 50px; font-weight: 500; transition: transform 0.3s, background 0.3s; }
+        .social-link:hover { transform: translateY(-2px); background: #005cc4; }
+
+        footer { background: var(--text-dark); color: #80cbc4; text-align: center; padding: 3rem 0; font-size: 0.9rem; }
+        footer a { color: white; text-decoration: none; font-weight: bold; }
+
+        /* ПЛАВАЮЩАЯ КНОПКА ВК */
+        .floating-vk {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #0077FF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0,119,255,0.4);
+            z-index: 9998;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-size: 1.8rem;
+            animation: pulse 2s infinite;
+        }
+        .floating-vk:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,119,255,0.6);
+            animation: none;
+        }
+        .floating-vk::after {
+            content: 'Написать в ВК';
+            position: absolute;
+            left: 70px;
+            background: #0077FF;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .floating-vk:hover::after { opacity: 1; }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(0,119,255,0.4); }
+            50% { box-shadow: 0 5px 30px rgba(0,119,255,0.8); }
+        }
+
+        @media (max-width: 900px) { .about-content, .contacts-grid { grid-template-columns: 1fr; gap: 2rem; } .hero-content h1 { font-size: 2.5rem; } .about-image { transform: none; height: 350px; } .instructors-grid, .videos-grid { grid-template-columns: 1fr; } .floating-vk { bottom: 20px; left: 20px; width: 55px; height: 55px; } }
+        @media (max-width: 768px) { .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--primary); padding: 2rem; gap: 1.5rem; } .nav-links.active { display: flex; } .burger { display: flex; } .header-phone { display: none; } .instructor-initial { font-size: 7rem; } }
+
+        /* СТИЛИ АДМИНКИ */
+        #admin-trigger { position: fixed; bottom: 30px; right: 30px; background: #333; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 9999; box-shadow: 0 5px 15px rgba(0,0,0,0.3); font-size: 1.5rem; }
+        #admin-trigger:hover { transform: scale(1.1); background: var(--primary); }
+        .admin-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; align-items: center; justify-content: center; padding: 20px; }
+        .admin-modal.active { display: flex; }
+        .admin-panel { background: white; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; border-radius: 15px; padding: 2rem; position: relative; }
+        .admin-close { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #999; }
+        .admin-tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; flex-wrap: wrap; }
+        .admin-tab { padding: 8px 16px; cursor: pointer; border-radius: 8px; font-weight: bold; color: #666; font-size: 0.9rem; }
+        .admin-tab.active { background: var(--primary); color: white; }
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+        .edit-group { margin-bottom: 20px; border: 1px solid #eee; padding: 15px; border-radius: 8px; background: #fafafa; }
+        .edit-group label { display: block; font-weight: bold; margin-bottom: 5px; color: var(--text-dark); font-size: 0.9rem; }
+        .edit-group textarea, .edit-group input[type="text"], .edit-group input[type="password"], .edit-group input[type="number"], .edit-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+        .edit-group textarea { min-height: 80px; resize: vertical; }
+        .admin-btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-right: 10px; margin-top: 5px; }
+        .admin-save { background: var(--primary); color: white; }
+        .admin-reset { background: #e74c3c; color: white; }
+        .admin-add { background: var(--vk); color: white; }
+        .admin-del { background: #c0392b; color: white; padding: 5px 12px; font-size: 0.8rem; }
+        .upload-zone { border: 2px dashed var(--primary); border-radius: 10px; padding: 20px; text-align: center; background: #f0fdfb; cursor: pointer; transition: background 0.3s; margin-bottom: 10px; }
+        .upload-zone:hover { background: #d8f5f0; }
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 15px; }
+        .preview-item { position: relative; border-radius: 8px; overflow: hidden; height: 150px; background: #eee; }
+        .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+        .preview-delete { position: absolute; top: 5px; right: 5px; background: rgba(231,76,60,0.9); color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+        .storage-info { background: #fff3cd; border: 1px solid #ffc107; padding: 10px; border-radius: 5px; font-size: 0.85rem; margin-bottom: 15px; }
+        .storage-bar { height: 8px; background: #ddd; border-radius: 4px; overflow: hidden; margin-top: 5px; }
+        .storage-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+        .login-form { max-width: 400px; margin: 0 auto; text-align: center; }
+        .login-form input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .login-error { color: red; margin-bottom: 10px; display: none; }
+        .user-item, .video-list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #eee; margin-bottom: 5px; border-radius: 5px; }
+        .video-list-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 10px; }
+        .current-photo { margin-top: 10px; padding: 10px; background: #fff; border-radius: 8px; border: 1px solid #ddd; }
+        .current-photo img { max-width: 100%; max-height: 150px; border-radius: 5px; }
+        .admin-card-edit { border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-bottom: 15px; background: #fafafa; }
+        .admin-card-edit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
+        .admin-card-edit-header strong { color: var(--text-dark); font-size: 1.1rem; }
+        .admin-card-edit .field { margin-bottom: 10px; }
+        .admin-card-edit .field label { font-size: 0.85rem; color: #666; margin-bottom: 3px; }
+        .admin-card-edit .field input, .admin-card-edit .field textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+        .admin-card-edit .field textarea { min-height: 60px; }
+        .admin-card-preview { display: flex; gap: 15px; align-items: center; margin-top: 10px; padding: 10px; background: white; border-radius: 5px; border: 1px solid #eee; }
+        .admin-card-preview .mini-tour-image { width: 80px; height: 80px; border-radius: 8px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; flex-shrink: 0; overflow: hidden; position: relative; }
+        .admin-card-preview .mini-tour-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .admin-card-preview .mini-info { flex: 1; font-size: 0.9rem; }
+        .admin-card-preview .mini-info strong { color: var(--text-dark); display: block; margin-bottom: 3px; }
+        .admin-card-preview .mini-info em { color: #999; font-style: italic; }
+        .emoji-picker { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+        .emoji-picker span { font-size: 1.5rem; cursor: pointer; padding: 5px; border-radius: 5px; transition: background 0.2s; }
+        .emoji-picker span:hover { background: #e0f2f1; }
+        .emoji-picker span.selected { background: var(--primary); }
+        .add-new-card { border: 2px dashed var(--primary); padding: 20px; border-radius: 10px; background: #f0fdfb; margin-top: 20px; }
+        .add-new-card h4 { color: var(--text-dark); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <!-- ПЛАВАЮЩАЯ КНОПКА ВК (слева внизу) -->
+    <a href="https://vk.me/sup_time" target="_blank" class="floating-vk" title="Написать в ВКонтакте">💬</a>
+
+    <!-- КНОПКА АДМИНКИ (справа внизу) -->
+    <div id="admin-trigger" onclick="openAdmin()">⚙️</div>
+
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-panel">
+            <span class="admin-close" onclick="closeAdmin()">&times;</span>
+            <div id="adminLogin" class="login-form">
+                <h2 style="margin-bottom: 20px; color: var(--text-dark);">Вход для администратора</h2>
+                <p class="login-error" id="loginError">Неверный логин или пароль</p>
+                <input type="text" id="adminUser" placeholder="Логин">
+                <input type="password" id="adminPass" placeholder="Пароль">
+                <button class="admin-btn admin-save" style="width: 100%;" onclick="checkLogin()">Войти</button>
+            </div>
+
+            <div id="adminDashboard" style="display: none;">
+                <h2 style="margin-bottom: 20px; color: var(--text-dark);">Панель управления</h2>
+                <div class="storage-info">
+                    💾 <strong>Хранилище:</strong> <span id="storageUsed">0</span> КБ из ~5000 КБ
+                    <div class="storage-bar"><div class="storage-fill" id="storageFill" style="width: 0%"></div></div>
+                </div>
+                <div class="admin-tabs">
+                    <div class="admin-tab active" onclick="switchTab('content', this)">📝 Текст</div>
+                    <div class="admin-tab" onclick="switchTab('tours', this)">🎯 Программы</div>
+                    <div class="admin-tab" onclick="switchTab('photos', this)">🖼 Фото</div>
+                    <div class="admin-tab" onclick="switchTab('gallery', this)">📸 Галерея</div>
+                    <div class="admin-tab" onclick="switchTab('videos', this)">🎬 Видео</div>
+                    <div class="admin-tab" onclick="switchTab('instructors', this)">👥 Инструкторы</div>
+                    <div class="admin-tab" onclick="switchTab('users', this)">🔐 Админы</div>
+                </div>
+
+                <div id="tab-content" class="admin-section active">
+                    <div class="edit-group"><label>Заголовок главного экрана:</label><textarea id="edit-hero-title"></textarea></div>
+                    <div class="edit-group"><label>Подзаголовок:</label><textarea id="edit-hero-desc"></textarea></div>
+                    <div class="edit-group"><label>Адрес:</label><input type="text" id="edit-address"></div>
+                    <div class="edit-group"><label>Телефон:</label><input type="text" id="edit-phone"></div>
+                    <div class="edit-group"><label>Email:</label><input type="text" id="edit-email"></div>
+                    <div class="edit-group"><label>Ссылка на ВК (страница):</label><input type="text" id="edit-vk" placeholder="https://vk.com/sup_time"></div>
+                    <div class="edit-group"><label>Ссылка на чат ВК (для кнопок):</label><input type="text" id="edit-vk-chat" placeholder="https://vk.me/sup_time"></div>
+                    <button class="admin-btn admin-save" onclick="saveContent()">💾 Сохранить</button>
+                </div>
+
+                <div id="tab-tours" class="admin-section">
+                    <h3 style="margin-bottom: 15px;">Редактирование программ</h3>
+                    <div id="toursList"></div>
+                    <div class="add-new-card">
+                        <h4>➕ Добавить новую программу</h4>
+                        <div class="field"><label>Название:</label><input type="text" id="newTourTitle" placeholder="Например: SUP-йога"></div>
+                        <div class="field"><label>Описание:</label><textarea id="newTourDesc" placeholder="Краткое описание программы"></textarea></div>
+                        <div class="field"><label>Эмодзи/иконка:</label><input type="text" id="newTourIcon" placeholder="🧘" maxlength="4"><div class="emoji-picker" id="newTourEmojiPicker"></div></div>
+                        <div class="field"><label>Фото (необязательно):</label><input type="file" id="newTourPhoto" accept="image/*"></div>
+                        <button class="admin-btn admin-add" onclick="addTour()">➕ Добавить программу</button>
+                    </div>
+                </div>
+
+                <div id="tab-photos" class="admin-section">
+                    <h3>Фото шапки сайта</h3>
+                    <div class="upload-zone" onclick="document.getElementById('upload-hero').click()">📁 Нажмите или перетащите фото сюда<input type="file" id="upload-hero" accept="image/*" style="display:none" onchange="handleImageUpload(this, 'heroImage')"></div>
+                    <div class="current-photo" id="preview-hero"></div>
+                    <h3 style="margin-top: 25px;">Фото блока "О нас"</h3>
+                    <div class="upload-zone" onclick="document.getElementById('upload-about').click()">📁 Нажмите или перетащите фото сюда<input type="file" id="upload-about" accept="image/*" style="display:none" onchange="handleImageUpload(this, 'aboutImage')"></div>
+                    <div class="current-photo" id="preview-about"></div>
+                </div>
+
+                <div id="tab-gallery" class="admin-section">
+                    <h3>Загрузить фото в галерею</h3>
+                    <div class="upload-zone" onclick="document.getElementById('upload-gallery').click()">📁 Нажмите или перетащите фото (можно несколько)<input type="file" id="upload-gallery" accept="image/*" multiple style="display:none" onchange="handleGalleryUpload(this)"></div>
+                    <h3 style="margin-top: 20px;">Текущая галерея:</h3>
+                    <div class="preview-grid" id="galleryPreview"></div>
+                </div>
+
+                <div id="tab-videos" class="admin-section">
+                    <h3>Добавить видео</h3>
+                    <div class="edit-group">
+                        <label>Способ добавления:</label>
+                        <select id="videoMethod" onchange="toggleVideoMethod()" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px; margin-bottom:10px;">
+                            <option value="url">🔗 По ссылке (YouTube / Vimeo / ВК)</option>
+                            <option value="embed">📋 Готовый код встраивания (рекомендуется для ВК)</option>
+                        </select>
+                        <div id="videoByUrl"><label>Ссылка на видео:</label><input type="text" id="videoUrl" placeholder="https://www.youtube.com/watch?v=... или https://vk.com/video-123_456"></div>
+                        <div id="videoByEmbed" style="display:none;"><label>Код для встраивания (iframe):</label><textarea id="videoEmbedCode" rows="4" placeholder='<iframe src="..."></iframe>'></textarea><p style="font-size:0.8rem; color:#666; margin-top:5px;">💡 Как получить: откройте видео в ВК → «Поделиться» → «Экспортировать» → скопируйте код</p></div>
+                        <label style="margin-top: 10px;">Название видео:</label>
+                        <input type="text" id="videoTitle" placeholder="Например: Наш тур по Тьме">
+                        <button class="admin-btn admin-add" onclick="addVideo()" style="margin-top: 10px;">➕ Добавить видео</button>
+                    </div>
+                    <h3>Текущие видео:</h3>
+                    <div id="videoList"></div>
+                </div>
+
+                <div id="tab-instructors" class="admin-section">
+                    <div id="instructorList"></div>
+                    <h3 style="margin-top: 20px;">➕ Добавить нового инструктора</h3>
+                    <div class="edit-group">
+                        <label>Имя:</label><input type="text" id="newInstName">
+                        <label style="margin-top: 8px;">Роль:</label><input type="text" id="newInstRole" placeholder="Например: Инструктор">
+                        <label style="margin-top: 8px;">Описание:</label><textarea id="newInstBio"></textarea>
+                        <label style="margin-top: 8px;">Бейдж (опционально):</label><input type="text" id="newInstBadge" placeholder="⭐ Опыт: 3 года">
+                        <label style="margin-top: 8px;">Фото:</label><input type="file" id="newInstPhoto" accept="image/*">
+                        <button class="admin-btn admin-add" onclick="addInstructor()">➕ Добавить</button>
+                    </div>
+                </div>
+
+                <div id="tab-users" class="admin-section">
+                    <h3>Добавить администратора</h3>
+                    <div class="edit-group">
+                        <label>Логин:</label><input type="text" id="newUserLogin">
+                        <label style="margin-top: 8px;">Пароль:</label><input type="text" id="newUserPass">
+                        <button class="admin-btn admin-add" onclick="addUser()">➕ Добавить</button>
+                    </div>
+                    <h3>Список администраторов:</h3>
+                    <div id="userList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ШАПКА (без кнопки ВК) -->
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo-container">
+                <div class="logo-img-placeholder">СТТ</div>
+                <div class="site-name">Сап Тайм<span>ТВЕРЬ</span></div>
+            </a>
+            <a href="tel:+79157091648" class="header-phone" id="header-phone">📞 +7 (915) 709-16-48</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#tours">Туры</a></li>
+                <li><a href="#instructors">Инструкторы</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#videos">Видео</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <div class="burger" id="burger">
+                <div style="width: 25px; height: 3px; background: white;"></div>
+                <div style="width: 25px; height: 3px; background: white; margin-top: 5px;"></div>
+                <div style="width: 25px; height: 3px; background: white; margin-top: 5px;"></div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content container">
+            <h1 id="hero-title">Сап Тайм Тверь</h1>
+            <p id="hero-desc">Уникальные SUP-туры, сплавы с баней и активный отдых на воде в Тверской области</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="https://vk.me/sup_time" target="_blank" class="btn btn-vk" id="hero-vk-btn">💬 Написать в ВКонтакте</a>
+                <a href="#tours" class="btn">Посмотреть туры</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">О нашей команде</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Мы — команда <strong>«Сап Тайм Тверь»</strong>. Организуем водные приключения с полным пакетом документов.</p>
+                    <p>Катаемся круглый год! От прогулок на закате по рекам Орша и Тьмака до зимних сплавов в гидрокостюмах.</p>
+                    <p>Наша фишка — уникальность каждого тура: баня с чаном, многодневные походы, фестивали и индивидуальные тренировки.</p>
+                    <a href="https://vk.me/sup_time" target="_blank" class="btn btn-vk" style="margin-top: 1rem;">💬 Задать вопрос в ВК</a>
+                </div>
+                <div class="about-image">
+                    <img id="about-img" src="about-team.jpg" alt="Команда Сап Тайм Тверь">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tours" id="tours">
+        <div class="container">
+            <h2 class="section-title">Наши программы</h2>
+            <div class="tours-grid" id="tours-grid"></div>
+        </div>
+    </section>
+
+    <section class="instructors" id="instructors">
+        <div class="container">
+            <h2 class="section-title">Наши инструкторы</h2>
+            <div class="instructors-grid" id="instructors-grid"></div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Живые моменты</h2>
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+    </section>
+
+    <section class="videos" id="videos">
+        <div class="container">
+            <h2 class="section-title">Наши видео</h2>
+            <div class="videos-grid" id="videos-grid"></div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="reviews-grid">
+                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Невероятный опыт! Прогулка на закате по Орше была просто волшебной."</p><div class="review-author">Анна К.</div></div>
+                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Были на многодневном туре по Тьме. Баня, еда, природа — все идеально!"</p><div class="review-author">Михаил С.</div></div>
+                <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Брали прокат сапов на выходные. Доски новые, чистые. Инструктаж понятный."</p><div class="review-author">Елена В.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contacts-grid">
+                <div class="contact-info">
+                    <div class="contact-item"><div class="contact-icon">📞</div><div><strong>Телефон / WhatsApp</strong><p><a href="tel:+79157091648" id="contact-phone">+7 (915) 709-16-48</a></p></div></div>
+                    <div class="contact-item"><div class="contact-icon">✉️</div><div><strong>Email</strong><p><a href="mailto:info@saptimertver.ru" id="contact-email">info@saptimertver.ru</a></p></div></div>
+                    <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Адрес</strong><p id="contact-address">г. Тверь, ул. Комсомольский просп., 12</p></div></div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--text-dark); margin-bottom: 1rem;">💬 Напишите нам в ВКонтакте</h3>
+                    <p style="margin-bottom: 1.5rem; color: #555;">Отвечаем быстро! Расскажем о любом туре, поможем выбрать дату и ответим на все вопросы.</p>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="https://vk.me/sup_time" target="_blank" class="social-link" id="contact-vk-chat">💬 Написать в чат</a>
+                        <a href="https://vk.com/sup_time" target="_blank" class="social-link" id="contact-vk-page" style="background: #005cc4;">👥 Перейти в группу</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 1rem; color: white;">СТТ</div>
+            <p>&copy; 2026 Сап Тайм Тверь. Все права защищены.</p>
+            <p style="margin-top: 1rem; opacity: 0.8;" id="footer-address">г. Тверь, ул. Комсомольский просп., 12</p>
+            <p style="margin-top: 1.5rem;"><a href="tel:+79157091648" id="footer-phone">+7 (915) 709-16-48</a> &nbsp;|&nbsp; <a href="https://vk.me/sup_time" target="_blank" id="footer-vk">💬 Написать в ВК</a></p>
+        </div>
+    </footer>
+
+    <script>
+        const defaultData = {
+            heroTitle: "Сап Тайм Тверь",
+            heroDesc: "Уникальные SUP-туры, сплавы с баней и активный отдых на воде в Тверской области",
+            address: "г. Тверь, ул. Комсомольский просп., 12",
+            phone: "+7 (915) 709-16-48",
+            phoneRaw: "+79157091648",
+            email: "info@saptimertver.ru",
+            vkPage: "https://vk.com/sup_time",
+            vkChat: "https://vk.me/sup_time",
+            heroImage: null,
+            aboutImage: null,
+            tours: [
+                { id: 1, icon: "🌅", title: "Прогулка на закате", desc: "Романтический сплав по Орше или Тьмаке. Встречаем солнце, делаем фото, наслаждаемся тишиной.", image: null, color: "linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%)" },
+                { id: 2, icon: "🧖‍♂️", title: "SUP + Баня и Чан", desc: "Активный сплав с завершением в уютной бане. Горячий чан на улице, травы, профессиональное парение.", image: null, color: "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)" },
+                { id: 3, icon: "🏕️", title: "Многодневный тур", desc: "Путешествие по реке Тьма. Походная баня, вкусная еда на костре, ночевка и полная перезагрузка.", image: null, color: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)" },
+                { id: 4, icon: "🎭", title: "Фестивали и тусовки", desc: "Костюмированные заплывы, музыка, игры на воде. Самое веселое событие сезона!", image: null, color: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)" },
+                { id: 5, icon: "🎯", title: "Индивидуальный сплав", desc: "Персональная программа с инструктором. Обучение технике, йога на сапе или маршрут под вас.", image: null, color: "linear-gradient(135deg, #30cfd0 0%, #330867 100%)" },
+                { id: 6, icon: "🏄‍♀️", title: "Прокат сапов", desc: "Аренда оборудования для самостоятельных прогулок. Доска, весло, жилет и инструктаж включены.", image: null, color: "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)" }
+            ],
+            gallery: [
+                { id: 1, src: "gallery1.jpg", alt: "Группа на берегу" },
+                { id: 2, src: "gallery2.jpg", alt: "Палатки в лесу" },
+                { id: 3, src: "gallery3.jpg", alt: "Сапы на закате" },
+                { id: 4, src: "gallery4.jpg", alt: "Сапы у берега" },
+                { id: 5, src: "gallery5.jpg", alt: "Сплав под мостом" },
+                { id: 6, src: "gallery6.jpg", alt: "Сап у монумента" },
+                { id: 7, src: "gallery7.jpg", alt: "Пикник на сплаве" }
+            ],
+            videos: [],
+            instructors: [
+                { id: 1, name: "Александр", role: "Главный инструктор • Райдер", bio: "Опытный райдер с большим стажем как в спортивных гонках на сапах, так и в любительских сплавах. Сделает ваше путешествие на реке безопасным и комфортным. Покажет и научит правильно управлять судном.", badge: "⭐ Опыт: 5+ лет", photo: "instructor-alex.jpg", color: "linear-gradient(135deg, #009688 0%, #004d40 100%)", initial: "А" },
+                { id: 2, name: "Елена", role: "Инструктор • Хранительница уюта", bio: "Добрая и заботливая инструктор, которая всегда напоит вас вкусным горячим чаем и угостит вкусняшками. Создаст уютную атмосферу и сделает так, чтобы ваш сплав стал незабываемым приключением.", badge: "💝 Душа компании", photo: "instructor-elena.jpg", color: "linear-gradient(135deg, #ff6b6b 0%, #c0392b 100%)", initial: "Е" }
+            ]
+        };
+
+        const popularEmojis = ["🌅","🌄","🏕️","⛺","🧖‍♂️","🧖‍♀️","🎭","🎪","🎯","🏄‍♂️","🏄‍♀️","🚣‍♂️","🚣‍♀️","🎣","🌊","⚡","🔥","💧","🌲","🏞️","🎉","🎊","🎈","🎁","🍖","🍻","☕","🧘‍♂️","🧘‍♀️","🏃‍♂️","🏃‍♀️","🎵","🎸","🎤","📸","🌟","⭐","🌙","☀️","🌈"];
+
+        // НОВЫЙ ЛОГИН/ПАРОЛЬ: админ / админ
+        let siteData = JSON.parse(localStorage.getItem('sup_site_data')) || JSON.parse(JSON.stringify(defaultData));
+        let users = JSON.parse(localStorage.getItem('sup_admin_users')) || [{login: 'админ', pass: 'админ'}];
+
+        window.onload = function() {
+            if (!siteData.tours) siteData.tours = JSON.parse(JSON.stringify(defaultData.tours));
+            if (!siteData.vkChat) siteData.vkChat = defaultData.vkChat;
+            if (!siteData.vkPage) siteData.vkPage = defaultData.vkPage;
+            renderAll();
+            updateStorage();
+        };
+
+        function saveData() {
+            try {
+                localStorage.setItem('sup_site_data', JSON.stringify(siteData));
+                updateStorage();
+                return true;
+            } catch (e) {
+                alert('⚠️ Память браузера переполнена! Удалите старые фото.');
+                return false;
+            }
+        }
+
+        function updateStorage() {
+            const used = new Blob([JSON.stringify(localStorage)]).size / 1024;
+            document.getElementById('storageUsed').textContent = Math.round(used);
+            const percent = Math.min((used / 5000) * 100, 100);
+            document.getElementById('storageFill').style.width = percent + '%';
+            document.getElementById('storageFill').style.background = percent > 80 ? '#e74c3c' : percent > 60 ? '#f39c12' : 'var(--primary)';
+        }
+
+        function renderAll() {
+            document.getElementById('hero-title').textContent = siteData.heroTitle;
+            document.getElementById('hero-desc').textContent = siteData.heroDesc;
+            document.getElementById('contact-address').textContent = siteData.address;
+            document.getElementById('footer-address').textContent = siteData.address;
+            document.getElementById('contact-phone').textContent = siteData.phone;
+            document.getElementById('contact-phone').href = 'tel:' + siteData.phoneRaw;
+            document.getElementById('footer-phone').textContent = siteData.phone;
+            document.getElementById('footer-phone').href = 'tel:' + siteData.phoneRaw;
+            document.getElementById('header-phone').textContent = '📞 ' + siteData.phone;
+            document.getElementById('header-phone').href = 'tel:' + siteData.phoneRaw;
+            document.getElementById('contact-email').textContent = siteData.email;
+            document.getElementById('contact-email').href = 'mailto:' + siteData.email;
+
+            const vkChat = siteData.vkChat || defaultData.vkChat;
+            const vkPage = siteData.vkPage || defaultData.vkPage;
+            
+            // Обновляем все ссылки ВК (кнопка в шапке удалена)
+            document.getElementById('hero-vk-btn').href = vkChat;
+            document.getElementById('contact-vk-chat').href = vkChat;
+            document.getElementById('contact-vk-page').href = vkPage;
+            document.getElementById('footer-vk').href = vkChat;
+            document.querySelector('.floating-vk').href = vkChat;
+            document.querySelectorAll('.vk-chat-link').forEach(el => el.href = vkChat);
+            document.querySelectorAll('.vk-page-link').forEach(el => el.href = vkPage);
+
+            if (siteData.heroImage) {
+                document.querySelector('.hero').style.backgroundImage = `linear-gradient(rgba(0,77,64,0.4), rgba(0,77,64,0.6)), url('${siteData.heroImage}')`;
+            }
+            if (siteData.aboutImage) {
+                document.getElementById('about-img').src = siteData.aboutImage;
+            }
+
+            renderTours();
+            renderGallery();
+            renderVideos();
+            renderInstructors();
+        }
+
+        function renderTours() {
+            const vkChat = siteData.vkChat || defaultData.vkChat;
+            const grid = document.getElementById('tours-grid');
+            grid.innerHTML = siteData.tours.map(tour => `
+                <div class="tour-card">
+                    <div class="tour-image" style="background: ${tour.color};">
+                        ${tour.image ? `<img src="${tour.image}" alt="${tour.title}">` : `<span class="tour-emoji">${tour.icon}</span>`}
+                    </div>
+                    <div class="tour-content">
+                        <h3>${tour.title}</h3>
+                        <p>${tour.desc}</p>
+                        <a href="${vkChat}" target="_blank" class="tour-btn">💬 Узнать подробнее в ВК</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = siteData.gallery.map(item => `
+                <div class="gallery-item">
+                    <img src="${item.src}" alt="${item.alt}" onclick="openLightbox('${item.src}')">
+                </div>
+            `).join('');
+        }
+
+        function renderVideos() {
+            const grid = document.getElementById('videos-grid');
+            if (siteData.videos.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #999; grid-column: 1/-1;">Пока нет видео. Добавьте их через панель администратора.</p>';
+                return;
+            }
+            grid.innerHTML = siteData.videos.map(v => `
+                <div class="video-card">
+                    <div class="video-wrapper"><iframe src="${v.embedUrl}" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture;"></iframe></div>
+                    <div class="video-info"><h3>${v.platform || '🎬'} ${v.title}</h3></div>
+                </div>
+            `).join('');
+        }
+
+        function renderInstructors() {
+            const grid = document.getElementById('instructors-grid');
+            grid.innerHTML = siteData.instructors.map(inst => `
+                <div class="instructor-card">
+                    <div class="instructor-photo" style="background: ${inst.color};">
+                        <div class="instructor-initial">${inst.initial}</div>
+                        ${inst.photo ? `<img src="${inst.photo}" alt="${inst.name}" onerror="this.style.display='none'">` : ''}
+                        ${inst.badge ? `<div class="instructor-badge">${inst.badge}</div>` : ''}
+                    </div>
+                    <div class="instructor-info">
+                        <h3>${inst.name}</h3>
+                        <p class="instructor-role">${inst.role}</p>
+                        <p>${inst.bio}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLightbox(src) {
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:99999;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+            overlay.innerHTML = `<img src="${src}" style="max-width:90%;max-height:90%;border-radius:10px;">`;
+            overlay.onclick = () => overlay.remove();
+            document.body.appendChild(overlay);
+        }
+
+        function openAdmin() { document.getElementById('adminModal').classList.add('active'); }
+        function closeAdmin() {
+            document.getElementById('adminModal').classList.remove('active');
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminDashboard').style.display = 'none';
+        }
+
+        function switchTab(tabName, el) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+            if (tabName === 'users') renderUsers();
+            if (tabName === 'photos') renderPhotosTab();
+            if (tabName === 'gallery') renderGalleryAdmin();
+            if (tabName === 'videos') renderVideosAdmin();
+            if (tabName === 'instructors') renderInstructorsAdmin();
+            if (tabName === 'tours') renderToursAdmin();
+        }
+
+        function checkLogin() {
+            const u = document.getElementById('adminUser').value.trim();
+            const p = document.getElementById('adminPass').value.trim();
+            const valid = users.find(user => user.login === u && user.pass === p);
+            if (valid) {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                fillEditFields();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function fillEditFields() {
+            document.getElementById('edit-hero-title').value = siteData.heroTitle;
+            document.getElementById('edit-hero-desc').value = siteData.heroDesc;
+            document.getElementById('edit-address').value = siteData.address;
+            document.getElementById('edit-phone').value = siteData.phone;
+            document.getElementById('edit-email').value = siteData.email;
+            document.getElementById('edit-vk').value = siteData.vkPage || defaultData.vkPage;
+            document.getElementById('edit-vk-chat').value = siteData.vkChat || defaultData.vkChat;
+        }
+
+        function saveContent() {
+            siteData.heroTitle = document.getElementById('edit-hero-title').value;
+            siteData.heroDesc = document.getElementById('edit-hero-desc').value;
+            siteData.address = document.getElementById('edit-address').value;
+            siteData.phone = document.getElementById('edit-phone').value;
+            siteData.phoneRaw = siteData.phone.replace(/[^+\d]/g, '');
+            siteData.email = document.getElementById('edit-email').value;
+            siteData.vkPage = document.getElementById('edit-vk').value;
+            siteData.vkChat = document.getElementById('edit-vk-chat').value;
+            if (saveData()) { renderAll(); alert('✅ Сохранено!'); }
+        }
+
+        function handleImageUpload(input, type) {
+            const file = input.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) { alert('⚠️ Файл больше 2 МБ. Сожмите изображение.'); return; }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                siteData[type] = e.target.result;
+                if (saveData()) { renderAll(); alert('✅ Фото загружено!'); }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderPhotosTab() {
+            document.getElementById('preview-hero').innerHTML = siteData.heroImage 
+                ? `<strong>Текущее фото:</strong><br><img src="${siteData.heroImage}"><br><button class="admin-btn admin-reset" onclick="removeImage('heroImage')">🗑 Удалить</button>`
+                : '<em>Используется фото из файла header-bg.jpg</em>';
+            document.getElementById('preview-about').innerHTML = siteData.aboutImage 
+                ? `<strong>Текущее фото:</strong><br><img src="${siteData.aboutImage}"><br><button class="admin-btn admin-reset" onclick="removeImage('aboutImage')">🗑 Удалить</button>`
+                : '<em>Используется фото из файла about-team.jpg</em>';
+        }
+
+        function removeImage(type) {
+            if (confirm('Удалить загруженное фото?')) {
+                siteData[type] = null;
+                saveData();
+                renderAll();
+                renderPhotosTab();
+            }
+        }
+
+        function handleGalleryUpload(input) {
+            const files = Array.from(input.files);
+            let loaded = 0;
+            files.forEach(file => {
+                if (file.size > 1.5 * 1024 * 1024) { alert(`⚠️ Файл ${file.name} больше 1.5 МБ — пропущен`); loaded++; return; }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    siteData.gallery.push({ id: Date.now() + Math.random(), src: e.target.result, alt: file.name });
+                    loaded++;
+                    if (loaded === files.length) { if (saveData()) { renderAll(); renderGalleryAdmin(); alert(`✅ Загружено фото: ${files.length}`); } }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderGalleryAdmin() {
+            document.getElementById('galleryPreview').innerHTML = siteData.gallery.map((item, i) => `
+                <div class="preview-item">
+                    <img src="${item.src}" alt="${item.alt}">
+                    <button class="preview-delete" onclick="deleteGalleryItem(${i})">×</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteGalleryItem(index) {
+            if (confirm('Удалить это фото?')) {
+                siteData.gallery.splice(index, 1);
+                saveData();
+                renderAll();
+                renderGalleryAdmin();
+            }
+        }
+
+        function toggleVideoMethod() {
+            const method = document.getElementById('videoMethod').value;
+            document.getElementById('videoByUrl').style.display = method === 'url' ? 'block' : 'none';
+            document.getElementById('videoByEmbed').style.display = method === 'embed' ? 'block' : 'none';
+        }
+
+        function addVideo() {
+            const method = document.getElementById('videoMethod').value;
+            const title = document.getElementById('videoTitle').value.trim();
+            if (!title) { alert('⚠️ Введите название видео'); return; }
+            let embedUrl = '';
+            let originalUrl = '';
+            
+            if (method === 'embed') {
+                const embedCode = document.getElementById('videoEmbedCode').value.trim();
+                if (!embedCode) { alert('⚠️ Вставьте код для встраивания'); return; }
+                const srcMatch = embedCode.match(/src=["']([^"']+)["']/);
+                if (!srcMatch) { alert('❌ Не удалось найти ссылку в коде'); return; }
+                embedUrl = srcMatch[1];
+                originalUrl = 'custom-embed';
+            } else {
+                const url = document.getElementById('videoUrl').value.trim();
+                if (!url) { alert('⚠️ Введите ссылку на видео'); return; }
+                originalUrl = url;
+                
+                const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/);
+                if (ytMatch) {
+                    embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}`;
+                } else if (/vimeo\.com\/(\d+)/.test(url)) {
+                    const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+                    embedUrl = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+                } else {
+                    let videoId = null;
+                    const vkPatterns = [/vk\.com\/(?:video|clip)(-?\d+_\d+)/, /z=(?:video|clip)(-?\d+_\d+)/, /video_id=(-?\d+_\d+)/];
+                    for (const pattern of vkPatterns) {
+                        const match = url.match(pattern);
+                        if (match) { videoId = match[1]; break; }
+                    }
+                    if (videoId) {
+                        const parts = videoId.split('_');
+                        embedUrl = `https://vk.com/video_ext.php?oid=${parts[0]}&id=${parts[1]}&hd=2`;
+                    } else {
+                        alert('❌ Не удалось распознать ссылку. Используйте YouTube, Vimeo или формат vk.com/video-XXX_YYY');
+                        return;
+                    }
+                }
+            }
+            
+            let platform = '🎬';
+            if (embedUrl.includes('youtube')) platform = '▶️';
+            else if (embedUrl.includes('vimeo')) platform = '🎥';
+            else if (embedUrl.includes('vk.com')) platform = '🔵';
+            
+            siteData.videos.push({ id: Date.now(), title, embedUrl, originalUrl, platform, method });
+            if (saveData()) {
+                renderAll();
+                renderVideosAdmin();
+                document.getElementById('videoUrl').value = '';
+                document.getElementById('videoEmbedCode').value = '';
+                document.getElementById('videoTitle').value = '';
+                alert('✅ Видео добавлено!');
+            }
+        }
+
+        function renderVideosAdmin() {
+            document.getElementById('videoList').innerHTML = siteData.videos.length === 0 
+                ? '<p style="color: #999;">Пока нет видео</p>'
+                : siteData.videos.map((v, i) => `
+                    <div class="video-list-item">
+                        <span>${v.platform || '🎬'} ${v.title} <small style="color:#999;">(${v.method === 'embed' ? 'код' : 'ссылка'})</small></span>
+                        <button class="admin-btn admin-del" onclick="deleteVideo(${i})">🗑 Удалить</button>
+                    </div>
+                `).join('');
+        }
+
+        function deleteVideo(index) {
+            if (confirm('Удалить видео?')) {
+                siteData.videos.splice(index, 1);
+                saveData();
+                renderAll();
+                renderVideosAdmin();
+            }
+        }
+
+        function renderInstructorsAdmin() {
+            document.getElementById('instructorList').innerHTML = siteData.instructors.map((inst, i) => `
+                <div class="admin-card-edit">
+                    <div class="admin-card-edit-header">
+                        <strong>👤 ${inst.name}</strong>
+                        <button class="admin-btn admin-del" onclick="deleteInstructor(${i})">🗑 Удалить</button>
+                    </div>
+                    <div class="field"><label>Имя:</label><input type="text" value="${inst.name}" onchange="updateInstructor(${i}, 'name', this.value)"></div>
+                    <div class="field"><label>Роль:</label><input type="text" value="${inst.role}" onchange="updateInstructor(${i}, 'role', this.value)"></div>
+                    <div class="field"><label>Описание:</label><textarea onchange="updateInstructor(${i}, 'bio', this.value)">${inst.bio}</textarea></div>
+                    <div class="field"><label>Бейдж:</label><input type="text" value="${inst.badge || ''}" onchange="updateInstructor(${i}, 'badge', this.value)"></div>
+                </div>
+            `).join('');
+        }
+
+        function updateInstructor(index, field, value) {
+            siteData.instructors[index][field] = value;
+            saveData();
+            renderAll();
+        }
+
+        function deleteInstructor(index) {
+            if (confirm('Удалить инструктора?')) {
+                siteData.instructors.splice(index, 1);
+                saveData();
+                renderAll();
+                renderInstructorsAdmin();
+            }
+        }
+
+        function addInstructor() {
+            const name = document.getElementById('newInstName').value.trim();
+            const role = document.getElementById('newInstRole').value.trim();
+            const bio = document.getElementById('newInstBio').value.trim();
+            const badge = document.getElementById('newInstBadge').value.trim();
+            const photoFile = document.getElementById('newInstPhoto').files[0];
+            if (!name || !role || !bio) { alert('⚠️ Заполните имя, роль и описание'); return; }
+            const colors = ['linear-gradient(135deg, #009688 0%, #004d40 100%)','linear-gradient(135deg, #ff6b6b 0%, #c0392b 100%)','linear-gradient(135deg, #3498db 0%, #2c3e50 100%)','linear-gradient(135deg, #9b59b6 0%, #34495e 100%)','linear-gradient(135deg, #f39c12 0%, #d35400 100%)'];
+            const newInst = { id: Date.now(), name, role, bio, badge, photo: null, color: colors[siteData.instructors.length % colors.length], initial: name.charAt(0).toUpperCase() };
+            const finish = () => { siteData.instructors.push(newInst); saveData(); renderAll(); renderInstructorsAdmin(); clearInstructorForm(); alert('✅ Инструктор добавлен!'); };
+            if (photoFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) { newInst.photo = e.target.result; finish(); };
+                reader.readAsDataURL(photoFile);
+            } else { finish(); }
+        }
+
+        function clearInstructorForm() {
+            document.getElementById('newInstName').value = '';
+            document.getElementById('newInstRole').value = '';
+            document.getElementById('newInstBio').value = '';
+            document.getElementById('newInstBadge').value = '';
+            document.getElementById('newInstPhoto').value = '';
+        }
+
+        function renderToursAdmin() {
+            const list = document.getElementById('toursList');
+            list.innerHTML = siteData.tours.map((tour, i) => `
+                <div class="admin-card-edit">
+                    <div class="admin-card-edit-header">
+                        <strong>🎯 Программа #${i + 1}: ${tour.title || 'Без названия'}</strong>
+                        <div>
+                            <button class="admin-btn admin-reset" onclick="moveTour(${i}, -1)" ${i === 0 ? 'disabled style="opacity:0.5"' : ''}>⬆️</button>
+                            <button class="admin-btn admin-reset" onclick="moveTour(${i}, 1)" ${i === siteData.tours.length - 1 ? 'disabled style="opacity:0.5"' : ''}>⬇️</button>
+                            <button class="admin-btn admin-del" onclick="deleteTour(${i})">🗑</button>
+                        </div>
+                    </div>
+                    <div class="field"><label>Название:</label><input type="text" value="${tour.title}" onchange="updateTour(${i}, 'title', this.value)"></div>
+                    <div class="field"><label>Описание:</label><textarea onchange="updateTour(${i}, 'desc', this.value)">${tour.desc}</textarea></div>
+                    <div class="field"><label>Эмодзи:</label><input type="text" value="${tour.icon}" maxlength="4" onchange="updateTour(${i}, 'icon', this.value)" style="width: 100px; font-size: 1.5rem;">
+                        <div class="emoji-picker">${popularEmojis.map(e => `<span onclick="selectTourEmoji(${i}, '${e}', this)" ${tour.icon === e ? 'class="selected"' : ''}>${e}</span>`).join('')}</div>
+                    </div>
+                    <div class="field"><label>Цвет фона:</label><input type="text" value="${tour.color}" onchange="updateTour(${i}, 'color', this.value)"></div>
+                    <div class="field"><label>Фото карточки:</label><input type="file" accept="image/*" onchange="handleTourImageUpload(this, ${i})"></div>
+                    <div class="admin-card-preview">
+                        <div class="mini-tour-image" style="background: ${tour.color};">${tour.image ? `<img src="${tour.image}">` : tour.icon}</div>
+                        <div class="mini-info"><strong>${tour.title || 'Без названия'}</strong><em>${tour.desc ? tour.desc.substring(0, 60) + '...' : 'Нет описания'}</em></div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('newTourEmojiPicker').innerHTML = popularEmojis.map(e => `<span onclick="document.getElementById('newTourIcon').value='${e}'">${e}</span>`).join('');
+        }
+
+        function updateTour(index, field, value) {
+            siteData.tours[index][field] = value;
+            saveData();
+            renderAll();
+            renderToursAdmin();
+        }
+
+        function selectTourEmoji(index, emoji, el) {
+            siteData.tours[index].icon = emoji;
+            saveData();
+            renderAll();
+            renderToursAdmin();
+        }
+
+        function handleTourImageUpload(input, index) {
+            const file = input.files[0];
+            if (!file) return;
+            if (file.size > 1.5 * 1024 * 1024) { alert('⚠️ Файл больше 1.5 МБ.'); return; }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                siteData.tours[index].image = e.target.result;
+                if (saveData()) { renderAll(); renderToursAdmin(); alert('✅ Фото загружено!'); }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deleteTour(index) {
+            if (confirm(`Удалить "${siteData.tours[index].title}"?`)) {
+                siteData.tours.splice(index, 1);
+                saveData();
+                renderAll();
+                renderToursAdmin();
+            }
+        }
+
+        function moveTour(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= siteData.tours.length) return;
+            const temp = siteData.tours[index];
+            siteData.tours[index] = siteData.tours[newIndex];
+            siteData.tours[newIndex] = temp;
+            saveData();
+            renderAll();
+            renderToursAdmin();
+        }
+
+        function addTour() {
+            const title = document.getElementById('newTourTitle').value.trim();
+            const desc = document.getElementById('newTourDesc').value.trim();
+            const icon = document.getElementById('newTourIcon').value.trim() || '🎯';
+            const photoFile = document.getElementById('newTourPhoto').files[0];
+            if (!title || !desc) { alert('⚠️ Заполните название и описание'); return; }
+            const colors = ['linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%)','linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)','linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)','linear-gradient(135deg, #fa709a 0%, #fee140 100%)','linear-gradient(135deg, #30cfd0 0%, #330867 100%)','linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)'];
+            const newTour = { id: Date.now(), icon, title, desc, image: null, color: colors[siteData.tours.length % colors.length] };
+            const finish = () => {
+                siteData.tours.push(newTour);
+                saveData();
+                renderAll();
+                renderToursAdmin();
+                document.getElementById('newTourTitle').value = '';
+                document.getElementById('newTourDesc').value = '';
+                document.getElementById('newTourIcon').value = '';
+                document.getElementById('newTourPhoto').value = '';
+                alert('✅ Программа добавлена!');
+            };
+            if (photoFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) { newTour.image = e.target.result; finish(); };
+                reader.readAsDataURL(photoFile);
+            } else { finish(); }
+        }
+
+        function addUser() {
+            const l = document.getElementById('newUserLogin').value.trim();
+            const p = document.getElementById('newUserPass').value.trim();
+            if (!l || !p) { alert('⚠️ Заполните логин и пароль'); return; }
+            if (users.find(u => u.login === l)) { alert('❌ Такой логин уже есть'); return; }
+            users.push({login: l, pass: p});
+            localStorage.setItem('sup_admin_users', JSON.stringify(users));
+            document.getElementById('newUserLogin').value = '';
+            document.getElementById('newUserPass').value = '';
+            renderUsers();
+            alert('✅ Пользователь добавлен!');
+        }
+
+        function deleteUser(index) {
+            if (users.length <= 1) { alert('❌ Нельзя удалить последнего админа'); return; }
+            if (confirm('Удалить пользователя?')) {
+                users.splice(index, 1);
+                localStorage.setItem('sup_admin_users', JSON.stringify(users));
+                renderUsers();
+            }
+        }
+
+        function renderUsers() {
+            document.getElementById('userList').innerHTML = users.map((u, i) => `
+                <div class="user-item">
+                    <span>👤 ${u.login}</span>
+                    <button class="admin-btn admin-del" onclick="deleteUser(${i})">🗑 Удалить</button>
+                </div>
+            `).join('');
+        }
+
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); navLinks.classList.remove('active'); }
+            });
+        });
+    </script>
+</body>
+</html>
